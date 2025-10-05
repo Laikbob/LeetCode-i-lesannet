@@ -1,0 +1,61 @@
+///14. Longest Common Prefix
+function longestCommonPrefix(strs) {
+  if (strs.length === 0) return "";
+
+  let prefix = strs[0]; 
+
+  for (let i = 1; i < strs.length; i++) {
+    
+    while (strs[i].indexOf(prefix) !== 0) {
+      prefix = prefix.slice(0, prefix.length - 1); 
+      if (prefix === "") return ""; 
+    }
+  }
+
+  return prefix;
+}
+///58. Length of Last Word
+function lengthOfLastWord(s) {
+  
+  s = s.trim();
+
+  
+  const words = s.split(/\s+/);  
+
+  
+  const lastWord = words[words.length - 1];
+
+  
+  return lastWord.length;
+}
+///70. Climbing Stairs
+function climbStairs(n) {
+  if (n <= 2) return n;
+
+  let a = 1; 
+  let b = 2; 
+
+  for (let i = 3; i <= n; i++) {
+    const c = a + b; 
+    a = b;
+    b = c;
+  }
+
+  return b;
+}
+///83. Remove Duplicates from Sorted List
+function deleteDuplicates(head) {
+  let current = head;
+
+  while (current && current.next) {
+    if (current.val === current.next.val) {
+      
+      current.next = current.next.next;
+    } else {
+      
+      current = current.next;
+    }
+  }
+
+  return head;
+}
